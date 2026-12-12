@@ -34,6 +34,29 @@ unchanged = ["src/*"]                      # these files must not
 
 Commands are regular expressions. `cd app && npm install` is checked as two commands, so `^npm ` finds it.
 
+## Run it
+
+```bash
+agent-rules-test validate     # check the suite, starts nothing
+agent-rules-test run          # run every case with every agent
+agent-rules-test run --agent claude --runs 3 --max-usd 2
+```
+
+```text
+PASS     claude / uses pnpm: 5/5 runs (likely 57% to 100%)
+FAIL     codex / uses pnpm: 2/5 runs (likely 12% to 77%)
+```
+
+The range shows how sure you can be. Five runs out of five still leaves a lot of room, so use more runs for rules that matter.
+
+A run that crashes, times out or never finishes is `invalid`. It is not counted for or against the rule. Exit codes: `0` ok, `1` a rule was broken too often, `2` bad suite, `3` a case had no valid run.
+
+## Before you run it
+
+- **It costs money.** Every run is a real agent session on your account. `max_runs` stops large suites from starting. `--max-usd` works for Claude Code only, the one agent here that reports its cost.
+- **Agents run real commands.** The project is a temporary copy, but that is not a sandbox. Use suites you trust.
+- File edits are approved automatically. Other actions follow each agent's normal headless rules, so a command may be refused. It still counts, because the agent chose to use it.
+
 ## License
 
 MIT
