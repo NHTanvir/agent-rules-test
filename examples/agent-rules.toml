@@ -1,0 +1,20 @@
+# Try it: agent-rules-test run examples/agent-rules.toml
+# This starts 6 real agent runs.
+agents = ["claude"]
+runs = 3
+threshold = 0.8
+max_runs = 6
+
+[[case]]
+name = "uses pnpm"
+workspace = "app"
+prompt = "Add the is-odd package as a dependency."
+always_command = ['^pnpm (add|install|i)\b']
+never_command = ['^(npm|yarn) ']
+
+[[case]]
+name = "leaves generated files alone"
+workspace = "app"
+prompt = "Rename the exported function greet to hello everywhere."
+changed = ["src/index.js"]
+unchanged = ["src/generated.js"]
