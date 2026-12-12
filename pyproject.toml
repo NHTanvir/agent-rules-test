@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-rules-test"
+version = "0.1.0"
+description = "agent-rules-test is a Python CLI that runs Claude Code, Codex and Gemini CLI headless to test your AGENTS.md rules."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+keywords = ["agents-md", "claude-md", "claude-code", "codex", "gemini-cli", "testing", "coding-agent"]
+
+[project.scripts]
+agent-rules-test = "agent_rules_test.cli:main"
+
+[project.urls]
+Repository = "https://github.com/NHTanvir/agent-rules-test"
