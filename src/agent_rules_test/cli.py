@@ -3,8 +3,10 @@
 import argparse
 import sys
 from dataclasses import replace
+from pathlib import Path
 
 from . import __version__
+from .report import write_json, write_junit
 from .runner import Run, Score, run_suite
 from .suite import AGENTS, load
 
@@ -35,6 +37,8 @@ def main(argv: list[str] | None = None) -> int:
     runner.add_argument("--agent", action="append", choices=AGENTS, help="run only this agent (repeatable)")
     runner.add_argument("--runs", type=int, help="override runs")
     runner.add_argument("--max-usd", type=float, help="start no new run above this reported cost (Claude only)")
+    runner.add_argument("--json", type=Path, metavar="FILE", help="write a JSON report")
+    runner.add_argument("--junit", type=Path, metavar="FILE", help="write a JUnit XML report")
     for sub in (validate, runner):
         sub.add_argument("suite", nargs="?", default="agent-rules.toml")
     args = parser.parse_args(argv)
@@ -47,6 +51,10 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError("--runs must be at least 1")
         suite = replace(suite, agents=tuple(args.agent or suite.agents), runs=args.runs or suite.runs)
         scores = run_suite(suite, args.max_usd, _progress)
+        if args.json:
+            write_json(args.json, scores, suite.threshold)
+        if args.junit:
+            write_junit(args.junit, scores, suite.threshold)
     except (OSError, ValueError, RuntimeError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2

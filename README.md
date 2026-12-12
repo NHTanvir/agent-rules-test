@@ -51,6 +51,10 @@ The range shows how sure you can be. Five runs out of five still leaves a lot of
 
 A run that crashes, times out or never finishes is `invalid`. It is not counted for or against the rule. Exit codes: `0` ok, `1` a rule was broken too often, `2` bad suite, `3` a case had no valid run.
 
+Add `--json report.json` or `--junit report.xml` for CI. Both list what went wrong in each run.
+
+There is a small working suite in [`examples`](examples/agent-rules.toml).
+
 ## Before you run it
 
 - **It costs money.** Every run is a real agent session on your account. `max_runs` stops large suites from starting. `--max-usd` works for Claude Code only, the one agent here that reports its cost.
